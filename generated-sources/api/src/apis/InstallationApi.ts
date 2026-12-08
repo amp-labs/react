@@ -55,6 +55,7 @@ export interface GetInstallationRequest {
     projectIdOrName: string;
     integrationId: string;
     installationId: string;
+    includeResolvedConfig?: boolean;
 }
 
 export interface ListInstallationsRequest {
@@ -134,6 +135,7 @@ export interface InstallationApiInterface {
      * @param {string} projectIdOrName The Ampersand project ID or project name.
      * @param {string} integrationId The unique identifier (UUID) of the integration.
      * @param {string} installationId The unique identifier (UUID) of the installation.
+     * @param {boolean} [includeResolvedConfig] When &#x60;true&#x60;, the response includes &#x60;resolvedConfig&#x60;, the installation\&#39;s config with the integration\&#39;s latest revision merged in. Defaults to &#x60;false&#x60;.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof InstallationApiInterface
@@ -359,6 +361,10 @@ export class InstallationApi extends runtime.BaseAPI implements InstallationApiI
         }
 
         const queryParameters: any = {};
+
+        if (requestParameters.includeResolvedConfig !== undefined) {
+            queryParameters['includeResolvedConfig'] = requestParameters.includeResolvedConfig;
+        }
 
         const headerParameters: runtime.HTTPHeaders = {};
 
