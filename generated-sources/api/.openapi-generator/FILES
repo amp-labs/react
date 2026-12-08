@@ -136,6 +136,7 @@ src/models/HydratedRevision.ts
 src/models/InputValidationIssue.ts
 src/models/InputValidationProblem.ts
 src/models/Installation.ts
+src/models/InstallationResolvedConfig.ts
 src/models/Integration.ts
 src/models/Integration1.ts
 src/models/IntegrationField.ts

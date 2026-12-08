@@ -113,6 +113,7 @@ export * from './HydratedRevision';
 export * from './InputValidationIssue';
 export * from './InputValidationProblem';
 export * from './Installation';
+export * from './InstallationResolvedConfig';
 export * from './Integration';
 export * from './Integration1';
 export * from './IntegrationField';

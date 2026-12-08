@@ -31,6 +31,12 @@ import {
     GroupFromJSONTyped,
     GroupToJSON,
 } from './Group';
+import type { InstallationResolvedConfig } from './InstallationResolvedConfig';
+import {
+    InstallationResolvedConfigFromJSON,
+    InstallationResolvedConfigFromJSONTyped,
+    InstallationResolvedConfigToJSON,
+} from './InstallationResolvedConfig';
 
 /**
  * 
@@ -104,6 +110,12 @@ export interface Installation {
      * @memberof Installation
      */
     config: Config;
+    /**
+     * 
+     * @type {InstallationResolvedConfig}
+     * @memberof Installation
+     */
+    resolvedConfig?: InstallationResolvedConfig;
 }
 
 
@@ -165,6 +177,7 @@ export function InstallationFromJSONTyped(json: any, ignoreDiscriminator: boolea
         'createdBy': json['createdBy'],
         'updateTime': !exists(json, 'updateTime') ? undefined : (new Date(json['updateTime'])),
         'config': ConfigFromJSON(json['config']),
+        'resolvedConfig': !exists(json, 'resolvedConfig') ? undefined : InstallationResolvedConfigFromJSON(json['resolvedConfig']),
     };
 }
 
@@ -188,6 +201,7 @@ export function InstallationToJSON(value?: Installation | null): any {
         'createdBy': value.createdBy,
         'updateTime': value.updateTime === undefined ? undefined : (value.updateTime.toISOString()),
         'config': ConfigToJSON(value.config),
+        'resolvedConfig': InstallationResolvedConfigToJSON(value.resolvedConfig),
     };
 }
 
