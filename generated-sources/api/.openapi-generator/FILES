@@ -136,6 +136,7 @@ src/models/HydratedRevision.ts
 src/models/InputValidationIssue.ts
 src/models/InputValidationProblem.ts
 src/models/Installation.ts
+src/models/InstallationResolvedConfig.ts
 src/models/Integration.ts
 src/models/Integration1.ts
 src/models/IntegrationField.ts
@@ -194,6 +195,7 @@ src/models/ProjectEntitlements.ts
 src/models/ProjectEntitlementsAndiChat.ts
 src/models/ProjectEntitlementsBrandingRemoval.ts
 src/models/ProjectEntitlementsLogRetentionDays.ts
+src/models/ProjectEnvironment.ts
 src/models/ProviderApp.ts
 src/models/ProviderAppMetadata.ts
 src/models/ProviderAppMetadata1.ts
@@ -207,6 +209,7 @@ src/models/ReadConfigAllOf.ts
 src/models/ReadConfigObject.ts
 src/models/ReadFilter.ts
 src/models/RedirectResponse.ts
+src/models/RemoveUserFromOrgRequest.ts
 src/models/Revision.ts
 src/models/SearchOperators.ts
 src/models/SearchSupport.ts

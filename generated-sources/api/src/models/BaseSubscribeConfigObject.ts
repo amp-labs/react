@@ -45,11 +45,11 @@ import {
  */
 export interface BaseSubscribeConfigObject {
     /**
-     * Whether to inherit fields and mappings from the read config. When omitted, the integration's `inheritFieldsAndMapping` from amp.yaml is used. If true, fields and mappings come from the matching read config object. If false, nothing is inherited from the read config.
+     * Whether to inherit fields and mappings from the read config. When omitted, defers to what's specified in amp.yaml. If it is also not specified in amp.yaml, then it defaults to true.
      * @type {boolean}
      * @memberof BaseSubscribeConfigObject
      */
-    inheritFieldsAndMappings?: boolean | null;
+    inheritFieldsAndMappings?: boolean;
     /**
      * The name of the object to subscribe to.
      * @type {string}

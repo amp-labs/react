@@ -25,6 +25,7 @@ import type {
   InputValidationProblem,
   Invite,
   Org,
+  RemoveUserFromOrgRequest,
   UpdateOrgRequest,
 } from '../models';
 import {
@@ -48,6 +49,8 @@ import {
     InviteToJSON,
     OrgFromJSON,
     OrgToJSON,
+    RemoveUserFromOrgRequestFromJSON,
+    RemoveUserFromOrgRequestToJSON,
     UpdateOrgRequestFromJSON,
     UpdateOrgRequestToJSON,
 } from '../models';
@@ -98,6 +101,11 @@ export interface ListOrgClaimedDomainsRequest {
 
 export interface ListOrgInvitesRequest {
     orgId: string;
+}
+
+export interface RemoveUserFromOrgOperationRequest {
+    orgId: string;
+    removeUserFromOrgRequest: RemoveUserFromOrgRequest;
 }
 
 export interface UpdateOrgOperationRequest {
@@ -284,6 +292,23 @@ export interface OrgApiInterface {
      * List invites for an organization
      */
     listOrgInvites(requestParameters: ListOrgInvitesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<Invite>>;
+
+    /**
+     * Removes a builder from an organization, for example when they leave the company. Only an owner of the organization can do this. The builder is removed from all of the organization\'s teams and loses any roles granted to them directly on the organization or its projects. Their account is not deleted. Returns 400 if builderId is not a UUID or is your own builder ID (you cannot remove yourself), 403 if you are not an owner of the organization, 404 if the builder is not a member of the organization, and 409 if the change would leave the organization without an owner.
+     * @summary Remove user from an organization
+     * @param {string} orgId ID of the organization.
+     * @param {RemoveUserFromOrgRequest} removeUserFromOrgRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof OrgApiInterface
+     */
+    removeUserFromOrgRaw(requestParameters: RemoveUserFromOrgOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
+
+    /**
+     * Removes a builder from an organization, for example when they leave the company. Only an owner of the organization can do this. The builder is removed from all of the organization\'s teams and loses any roles granted to them directly on the organization or its projects. Their account is not deleted. Returns 400 if builderId is not a UUID or is your own builder ID (you cannot remove yourself), 403 if you are not an owner of the organization, 404 if the builder is not a member of the organization, and 409 if the change would leave the organization without an owner.
+     * Remove user from an organization
+     */
+    removeUserFromOrg(requestParameters: RemoveUserFromOrgOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
 
     /**
      * 
@@ -761,6 +786,52 @@ export class OrgApi extends runtime.BaseAPI implements OrgApiInterface {
     async listOrgInvites(requestParameters: ListOrgInvitesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<Invite>> {
         const response = await this.listOrgInvitesRaw(requestParameters, initOverrides);
         return await response.value();
+    }
+
+    /**
+     * Removes a builder from an organization, for example when they leave the company. Only an owner of the organization can do this. The builder is removed from all of the organization\'s teams and loses any roles granted to them directly on the organization or its projects. Their account is not deleted. Returns 400 if builderId is not a UUID or is your own builder ID (you cannot remove yourself), 403 if you are not an owner of the organization, 404 if the builder is not a member of the organization, and 409 if the change would leave the organization without an owner.
+     * Remove user from an organization
+     */
+    async removeUserFromOrgRaw(requestParameters: RemoveUserFromOrgOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        if (requestParameters.orgId === null || requestParameters.orgId === undefined) {
+            throw new runtime.RequiredError('orgId','Required parameter requestParameters.orgId was null or undefined when calling removeUserFromOrg.');
+        }
+
+        if (requestParameters.removeUserFromOrgRequest === null || requestParameters.removeUserFromOrgRequest === undefined) {
+            throw new runtime.RequiredError('removeUserFromOrgRequest','Required parameter requestParameters.removeUserFromOrgRequest was null or undefined when calling removeUserFromOrg.');
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("Bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        const response = await this.request({
+            path: `/orgs/{orgId}/memberships:revoke`.replace(`{${"orgId"}}`, encodeURIComponent(String(requestParameters.orgId))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: RemoveUserFromOrgRequestToJSON(requestParameters.removeUserFromOrgRequest),
+        }, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Removes a builder from an organization, for example when they leave the company. Only an owner of the organization can do this. The builder is removed from all of the organization\'s teams and loses any roles granted to them directly on the organization or its projects. Their account is not deleted. Returns 400 if builderId is not a UUID or is your own builder ID (you cannot remove yourself), 403 if you are not an owner of the organization, 404 if the builder is not a member of the organization, and 409 if the change would leave the organization without an owner.
+     * Remove user from an organization
+     */
+    async removeUserFromOrg(requestParameters: RemoveUserFromOrgOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.removeUserFromOrgRaw(requestParameters, initOverrides);
     }
 
     /**

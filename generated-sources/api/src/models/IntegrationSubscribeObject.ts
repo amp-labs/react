@@ -63,7 +63,7 @@ export interface IntegrationSubscribeObject {
      */
     destination: string;
     /**
-     * If true, the integration will inherit the fields and mapping from the read object.
+     * If true, the integration will inherit the fields and mapping from the read object. Defaults to true.
      * @type {boolean}
      * @memberof IntegrationSubscribeObject
      */

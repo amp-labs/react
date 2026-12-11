@@ -20,11 +20,23 @@ import { exists, mapValues } from '../runtime';
  */
 export interface ApiKey {
     /**
-     * The API key.
+     * The API key's ID. Use it to get, update or delete the key without sending the key itself.
      * @type {string}
      * @memberof ApiKey
      */
-    key: string;
+    id?: string;
+    /**
+     * The API key. It is always returned when the key is created, but other responses may leave it out, so store it when you create it.
+     * @type {string}
+     * @memberof ApiKey
+     */
+    key?: string;
+    /**
+     * The first four characters of the API key, followed by a `*` for each of its other characters. It is safe to display.
+     * @type {string}
+     * @memberof ApiKey
+     */
+    maskedKey?: string;
     /**
      * A short name for the API key.
      * @type {string}
@@ -56,7 +68,6 @@ export interface ApiKey {
  */
 export function instanceOfApiKey(value: object): boolean {
     let isInstance = true;
-    isInstance = isInstance && "key" in value;
     isInstance = isInstance && "label" in value;
     isInstance = isInstance && "scopes" in value;
     isInstance = isInstance && "projectId" in value;
@@ -74,7 +85,9 @@ export function ApiKeyFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ap
     }
     return {
         
-        'key': json['key'],
+        'id': !exists(json, 'id') ? undefined : json['id'],
+        'key': !exists(json, 'key') ? undefined : json['key'],
+        'maskedKey': !exists(json, 'maskedKey') ? undefined : json['maskedKey'],
         'label': json['label'],
         'scopes': json['scopes'],
         'projectId': json['projectId'],
@@ -91,7 +104,9 @@ export function ApiKeyToJSON(value?: ApiKey | null): any {
     }
     return {
         
+        'id': value.id,
         'key': value.key,
+        'maskedKey': value.maskedKey,
         'label': value.label,
         'scopes': value.scopes,
         'projectId': value.projectId,
