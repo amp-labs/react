@@ -19,6 +19,12 @@ import {
     ProjectEntitlementsFromJSONTyped,
     ProjectEntitlementsToJSON,
 } from './ProjectEntitlements';
+import type { ProjectEnvironment } from './ProjectEnvironment';
+import {
+    ProjectEnvironmentFromJSON,
+    ProjectEnvironmentFromJSONTyped,
+    ProjectEnvironmentToJSON,
+} from './ProjectEnvironment';
 
 /**
  * 
@@ -64,6 +70,12 @@ export interface Project {
     updateTime?: Date;
     /**
      * 
+     * @type {ProjectEnvironment}
+     * @memberof Project
+     */
+    environment?: ProjectEnvironment;
+    /**
+     * 
      * @type {ProjectEntitlements}
      * @memberof Project
      */
@@ -100,6 +112,7 @@ export function ProjectFromJSONTyped(json: any, ignoreDiscriminator: boolean): P
         'orgId': json['orgId'],
         'createTime': (new Date(json['createTime'])),
         'updateTime': !exists(json, 'updateTime') ? undefined : (new Date(json['updateTime'])),
+        'environment': !exists(json, 'environment') ? undefined : ProjectEnvironmentFromJSON(json['environment']),
         'entitlements': !exists(json, 'entitlements') ? undefined : ProjectEntitlementsFromJSON(json['entitlements']),
     };
 }
@@ -119,6 +132,7 @@ export function ProjectToJSON(value?: Project | null): any {
         'orgId': value.orgId,
         'createTime': (value.createTime.toISOString()),
         'updateTime': value.updateTime === undefined ? undefined : (value.updateTime.toISOString()),
+        'environment': ProjectEnvironmentToJSON(value.environment),
         'entitlements': ProjectEntitlementsToJSON(value.entitlements),
     };
 }

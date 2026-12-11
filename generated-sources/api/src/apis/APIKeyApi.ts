@@ -87,7 +87,7 @@ export interface APIKeyApiInterface {
      * 
      * @summary Delete an API key
      * @param {string} projectIdOrName The Ampersand project ID or project name.
-     * @param {string} apiKey API key to access Ampersand APIs.
+     * @param {string} apiKey The API key\&#39;s ID, or the API key itself. Use the ID, so the key stays out of URLs.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof APIKeyApiInterface
@@ -103,7 +103,7 @@ export interface APIKeyApiInterface {
      * 
      * @summary Get an API key
      * @param {string} projectIdOrName The Ampersand project ID or project name.
-     * @param {string} apiKey API key to access Ampersand APIs.
+     * @param {string} apiKey The API key\&#39;s ID, or the API key itself. Use the ID, so the key stays out of URLs.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof APIKeyApiInterface
@@ -135,7 +135,7 @@ export interface APIKeyApiInterface {
      * 
      * @summary Update an API key
      * @param {string} projectIdOrName The Ampersand project ID or project name.
-     * @param {string} apiKey API key to access Ampersand APIs.
+     * @param {string} apiKey The API key\&#39;s ID, or the API key itself. Use the ID, so the key stays out of URLs.
      * @param {PatchApiKeyRequest} patchApiKeyRequest 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}

@@ -13,6 +13,13 @@
  */
 
 import { exists, mapValues } from '../runtime';
+import type { ProjectEnvironment } from './ProjectEnvironment';
+import {
+    ProjectEnvironmentFromJSON,
+    ProjectEnvironmentFromJSONTyped,
+    ProjectEnvironmentToJSON,
+} from './ProjectEnvironment';
+
 /**
  * 
  * @export
@@ -37,6 +44,12 @@ export interface CreateProjectRequest {
      * @memberof CreateProjectRequest
      */
     orgId: string;
+    /**
+     * 
+     * @type {ProjectEnvironment}
+     * @memberof CreateProjectRequest
+     */
+    environment?: ProjectEnvironment;
 }
 
 /**
@@ -64,6 +77,7 @@ export function CreateProjectRequestFromJSONTyped(json: any, ignoreDiscriminator
         'appName': json['appName'],
         'name': json['name'],
         'orgId': json['orgId'],
+        'environment': !exists(json, 'environment') ? undefined : ProjectEnvironmentFromJSON(json['environment']),
     };
 }
 
@@ -79,6 +93,7 @@ export function CreateProjectRequestToJSON(value?: CreateProjectRequest | null):
         'appName': value.appName,
         'name': value.name,
         'orgId': value.orgId,
+        'environment': ProjectEnvironmentToJSON(value.environment),
     };
 }
 
