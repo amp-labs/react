@@ -46,7 +46,7 @@ export function MyIntegrationComponent() {
 
 ### Legacy (@amp-labs/react 1.x.x)
 Requires 
-- Chakra 2.4.4 - 2.10 (https://chakra-ui.com/getting-started)
+- Chakra 2.4.4 - 2.10 (https://chakra-ui.com/docs/get-started/installation)
 - Chakra peer dependencies: @emotion/react, @emotion/styled, framer-motion
  
 ## Installation
