@@ -69,7 +69,7 @@ export interface CustomAuthConnectRequest {
      */
     providerMetadata?: { [key: string]: ProviderMetadataInfo; };
     /**
-     * ID of the provider app. If omitted, the default provider app set up on the Dashboard is assumed.
+     * ID of the provider app. If omitted, the project's default provider app for this provider (the one with `isDefault` set to true) is used. If the project has no default provider app for this provider, providerAppId is required.
      * @type {string}
      * @memberof CustomAuthConnectRequest
      */
