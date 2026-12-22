@@ -27,7 +27,7 @@ import {
  */
 export interface UpdateProviderAppRequestProviderApp {
     /**
-     * The ID used by the provider to identify the app (optional).
+     * Your own identifier for this provider app (optional), for example the ID of the customer it belongs to. Must be unique among the project's provider apps for the same provider.
      * @type {string}
      * @memberof UpdateProviderAppRequestProviderApp
      */
@@ -38,6 +38,17 @@ export interface UpdateProviderAppRequestProviderApp {
      * @memberof UpdateProviderAppRequestProviderApp
      */
     provider?: string;
+    /**
+     * Whether this is the project's default provider app for this provider.
+     * 
+     * - Setting it to true makes this app the default. The previous default app, if any, stops being the default in the same update.
+     * - Setting it to false on the default app leaves the project with no default app for this provider. Connections created after that must pass a providerAppId.
+     * 
+     * Existing connections keep using the provider app they were created with either way.
+     * @type {boolean}
+     * @memberof UpdateProviderAppRequestProviderApp
+     */
+    isDefault?: boolean;
     /**
      * The OAuth client ID for this app.
      * @type {string}
@@ -85,6 +96,7 @@ export function UpdateProviderAppRequestProviderAppFromJSONTyped(json: any, igno
         
         'externalRef': !exists(json, 'externalRef') ? undefined : json['externalRef'],
         'provider': !exists(json, 'provider') ? undefined : json['provider'],
+        'isDefault': !exists(json, 'isDefault') ? undefined : json['isDefault'],
         'clientId': !exists(json, 'clientId') ? undefined : json['clientId'],
         'clientSecret': !exists(json, 'clientSecret') ? undefined : json['clientSecret'],
         'scopes': !exists(json, 'scopes') ? undefined : json['scopes'],
@@ -103,6 +115,7 @@ export function UpdateProviderAppRequestProviderAppToJSON(value?: UpdateProvider
         
         'externalRef': value.externalRef,
         'provider': value.provider,
+        'isDefault': value.isDefault,
         'clientId': value.clientId,
         'clientSecret': value.clientSecret,
         'scopes': value.scopes,

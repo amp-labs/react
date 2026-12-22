@@ -27,7 +27,7 @@ import {
  */
 export interface CreateProviderAppRequest {
     /**
-     * The ID used by the provider to identify the app (optional).
+     * Your own identifier for this provider app (optional), for example the ID of the customer it belongs to. Must be unique among the project's provider apps for the same provider.
      * @type {string}
      * @memberof CreateProviderAppRequest
      */
@@ -38,6 +38,18 @@ export interface CreateProviderAppRequest {
      * @memberof CreateProviderAppRequest
      */
     provider: string;
+    /**
+     * Whether this is the project's default provider app for this provider (optional). A project can have
+     * several provider apps for the same provider, and at most one of them is the default. A connection
+     * uses the default app unless a providerAppId is passed when the connection is created.
+     * 
+     * - If omitted, the app becomes the default when the project has no default app for this provider yet, and is not the default otherwise.
+     * - If true and the project already has a default app for this provider, the request fails with 409. To change the default, use the Update Provider App endpoint.
+     * - If false, the app is not the default, even when the project has no default app for this provider.
+     * @type {boolean}
+     * @memberof CreateProviderAppRequest
+     */
+    isDefault?: boolean;
     /**
      * The OAuth client ID for this app.
      * @type {string}
@@ -88,6 +100,7 @@ export function CreateProviderAppRequestFromJSONTyped(json: any, ignoreDiscrimin
         
         'externalRef': !exists(json, 'externalRef') ? undefined : json['externalRef'],
         'provider': json['provider'],
+        'isDefault': !exists(json, 'isDefault') ? undefined : json['isDefault'],
         'clientId': json['clientId'],
         'clientSecret': json['clientSecret'],
         'scopes': !exists(json, 'scopes') ? undefined : json['scopes'],
@@ -106,6 +119,7 @@ export function CreateProviderAppRequestToJSON(value?: CreateProviderAppRequest 
         
         'externalRef': value.externalRef,
         'provider': value.provider,
+        'isDefault': value.isDefault,
         'clientId': value.clientId,
         'clientSecret': value.clientSecret,
         'scopes': value.scopes,

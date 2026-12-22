@@ -39,7 +39,7 @@ export interface ProviderApp {
      */
     projectId: string;
     /**
-     * The ID used by the provider to identify the app (optional).
+     * Your own identifier for this provider app (optional), for example the ID of the customer it belongs to. Unique among the project's provider apps for the same provider.
      * @type {string}
      * @memberof ProviderApp
      */
@@ -50,6 +50,12 @@ export interface ProviderApp {
      * @memberof ProviderApp
      */
     provider: string;
+    /**
+     * Whether this is the project's default provider app for this provider. A connection uses the default app unless a providerAppId is passed when the connection is created.
+     * @type {boolean}
+     * @memberof ProviderApp
+     */
+    isDefault: boolean;
     /**
      * The OAuth client ID for this app.
      * @type {string}
@@ -90,6 +96,7 @@ export function instanceOfProviderApp(value: object): boolean {
     isInstance = isInstance && "id" in value;
     isInstance = isInstance && "projectId" in value;
     isInstance = isInstance && "provider" in value;
+    isInstance = isInstance && "isDefault" in value;
     isInstance = isInstance && "clientId" in value;
     isInstance = isInstance && "createTime" in value;
 
@@ -110,6 +117,7 @@ export function ProviderAppFromJSONTyped(json: any, ignoreDiscriminator: boolean
         'projectId': json['projectId'],
         'externalRef': !exists(json, 'externalRef') ? undefined : json['externalRef'],
         'provider': json['provider'],
+        'isDefault': json['isDefault'],
         'clientId': json['clientId'],
         'scopes': !exists(json, 'scopes') ? undefined : json['scopes'],
         'metadata': !exists(json, 'metadata') ? undefined : ProviderAppMetadataFromJSON(json['metadata']),
@@ -131,6 +139,7 @@ export function ProviderAppToJSON(value?: ProviderApp | null): any {
         'projectId': value.projectId,
         'externalRef': value.externalRef,
         'provider': value.provider,
+        'isDefault': value.isDefault,
         'clientId': value.clientId,
         'scopes': value.scopes,
         'metadata': ProviderAppMetadataToJSON(value.metadata),

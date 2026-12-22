@@ -34,6 +34,7 @@ export interface UpdateProviderAppRequest {
      * - provider
      * - scopes
      * - metadata
+     * - isDefault
      * @type {Array<string>}
      * @memberof UpdateProviderAppRequest
      */
