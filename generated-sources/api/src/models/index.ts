@@ -187,6 +187,7 @@ export * from './ReadConfigObject';
 export * from './ReadFilter';
 export * from './RedirectResponse';
 export * from './RemoveUserFromOrgRequest';
+export * from './ResolvedConfig';
 export * from './Revision';
 export * from './SearchOperators';
 export * from './SearchSupport';
