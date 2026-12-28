@@ -29,29 +29,11 @@ import {
  */
 export interface InstallationResolvedConfig {
     /**
-     * The config ID.
-     * @type {string}
-     * @memberof InstallationResolvedConfig
-     */
-    id: string;
-    /**
-     * The ID of the revision that was current when this config was created or last updated.
+     * The ID of the integration's latest revision, which the config was resolved against.
      * @type {string}
      * @memberof InstallationResolvedConfig
      */
     revisionId: string;
-    /**
-     * The time the config was created.
-     * @type {Date}
-     * @memberof InstallationResolvedConfig
-     */
-    createTime: Date;
-    /**
-     * The person who created the config, in the format of "consumer:{consumer-id}" or "builder:{builder-id}".
-     * @type {string}
-     * @memberof InstallationResolvedConfig
-     */
-    createdBy: string;
     /**
      * 
      * @type {ConfigContent}
@@ -65,10 +47,7 @@ export interface InstallationResolvedConfig {
  */
 export function instanceOfInstallationResolvedConfig(value: object): boolean {
     let isInstance = true;
-    isInstance = isInstance && "id" in value;
     isInstance = isInstance && "revisionId" in value;
-    isInstance = isInstance && "createTime" in value;
-    isInstance = isInstance && "createdBy" in value;
     isInstance = isInstance && "content" in value;
 
     return isInstance;
@@ -84,10 +63,7 @@ export function InstallationResolvedConfigFromJSONTyped(json: any, ignoreDiscrim
     }
     return {
         
-        'id': json['id'],
         'revisionId': json['revisionId'],
-        'createTime': (new Date(json['createTime'])),
-        'createdBy': json['createdBy'],
         'content': ConfigContentFromJSON(json['content']),
     };
 }
@@ -101,10 +77,7 @@ export function InstallationResolvedConfigToJSON(value?: InstallationResolvedCon
     }
     return {
         
-        'id': value.id,
         'revisionId': value.revisionId,
-        'createTime': (value.createTime.toISOString()),
-        'createdBy': value.createdBy,
         'content': ConfigContentToJSON(value.content),
     };
 }
