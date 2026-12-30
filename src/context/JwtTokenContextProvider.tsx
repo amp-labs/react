@@ -16,6 +16,12 @@ const SESSION_STORAGE_PREFIX = "amp-labs_jwt_";
 
 const DEFAULT_TOKEN_EXPIRATION_TIME = 10 * 60 * 1000; // 10 minutes
 
+// Stop using a token shortly before it expires, so that it doesn't expire on its way to the server.
+const EXPIRATION_MARGIN = 10 * 1000; // 10 seconds
+
+const isUsable = (entry: TokenCacheEntry) =>
+  entry.expiresAt - EXPIRATION_MARGIN > Date.now();
+
 const createCacheKey = (consumerRef: string, groupRef: string) =>
   `${consumerRef}:${groupRef}`;
 
@@ -80,7 +86,6 @@ export function JwtTokenProvider({
   useEffect(() => {
     try {
       const newCache = new Map<string, TokenCacheEntry>();
-      const now = Date.now(); // current time in milliseconds
 
       Object.keys(sessionStorage).forEach((key) => {
         if (key.startsWith(SESSION_STORAGE_PREFIX)) {
@@ -90,7 +95,7 @@ export function JwtTokenProvider({
           if (stored) {
             try {
               const cacheEntry: TokenCacheEntry = JSON.parse(stored);
-              if (cacheEntry.expiresAt > now) {
+              if (isUsable(cacheEntry)) {
                 newCache.set(cacheKey, cacheEntry);
               } else {
                 sessionStorage.removeItem(key);
@@ -119,11 +124,10 @@ export function JwtTokenProvider({
   const getCachedToken = useCallback(
     (consumerRef: string, groupRef: string): string | null => {
       const cacheKey = createCacheKey(consumerRef, groupRef);
-      const now = Date.now();
 
       // Check in-memory cache first
       const cached = tokenCache.get(cacheKey);
-      if (cached && cached.expiresAt > now) {
+      if (cached && isUsable(cached)) {
         return cached.token;
       } else {
         tokenCache.delete(cacheKey);
@@ -136,7 +140,7 @@ export function JwtTokenProvider({
       if (stored) {
         try {
           const cacheEntry: TokenCacheEntry = JSON.parse(stored);
-          if (cacheEntry.expiresAt > now) {
+          if (isUsable(cacheEntry)) {
             // Update in-memory cache
             setTokenCache((prev) => new Map(prev).set(cacheKey, cacheEntry));
             return cacheEntry.token;
