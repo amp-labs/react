@@ -38,13 +38,13 @@ export interface JWTKey {
      */
     label: string;
     /**
-     * The cryptographic algorithm used
+     * The algorithm that JWTs signed with this key use
      * @type {string}
      * @memberof JWTKey
      */
     algorithm: JWTKeyAlgorithmEnum;
     /**
-     * RSA public key in PEM format
+     * Public key in PEM format. Empty for `HS256` keys, whose secret is never returned.
      * @type {string}
      * @memberof JWTKey
      */
@@ -74,7 +74,20 @@ export interface JWTKey {
  * @export
  */
 export const JWTKeyAlgorithmEnum = {
-    Rsa: 'RSA'
+    MlDsa65: 'ML-DSA-65',
+    MlDsa87: 'ML-DSA-87',
+    MlDsa44: 'ML-DSA-44',
+    Hs256: 'HS256',
+    Ed25519: 'Ed25519',
+    Es256: 'ES256',
+    Es384: 'ES384',
+    Es512: 'ES512',
+    Ps256: 'PS256',
+    Ps384: 'PS384',
+    Ps512: 'PS512',
+    Rs256: 'RS256',
+    Rs384: 'RS384',
+    Rs512: 'RS512'
 } as const;
 export type JWTKeyAlgorithmEnum = typeof JWTKeyAlgorithmEnum[keyof typeof JWTKeyAlgorithmEnum];
 
