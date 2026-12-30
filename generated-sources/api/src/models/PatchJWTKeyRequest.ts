@@ -27,7 +27,7 @@ import {
  */
 export interface PatchJWTKeyRequest {
     /**
-     * List of field paths to update (currently supports 'active' and 'name')
+     * List of field paths to update (currently supports 'active' and 'label')
      * @type {Array<string>}
      * @memberof PatchJWTKeyRequest
      */

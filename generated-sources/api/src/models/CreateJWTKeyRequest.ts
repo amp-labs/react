@@ -14,7 +14,7 @@
 
 import { exists, mapValues } from '../runtime';
 /**
- * 
+ * Send `secret` when `algorithm` is `HS256`, and `publicKeyPem` for every other algorithm.
  * @export
  * @interface CreateJWTKeyRequest
  */
@@ -26,17 +26,31 @@ export interface CreateJWTKeyRequest {
      */
     label: string;
     /**
-     * The cryptographic JWT signing algorithm (currently only RS256 is supported)
+     * The algorithm you sign your JWTs with. We recommend `ML-DSA-65` if your JWT library supports it.
+     * Only the `ML-DSA` algorithms and `HS256` are post-quantum: the others can be broken by a large
+     * enough quantum computer.
      * @type {string}
      * @memberof CreateJWTKeyRequest
      */
     algorithm: CreateJWTKeyRequestAlgorithmEnum;
     /**
-     * RSA public key in PEM format for JWT signature verification
+     * Public key in PEM format (`BEGIN PUBLIC KEY`) that your JWTs are verified with. Required for every
+     * algorithm except `HS256`, which doesn't accept it. The key must be of the kind the algorithm uses.
+     * RSA keys (`RS*` and `PS*`) must have at least 2048 bits, and must be ordinary RSA keys, not ones
+     * restricted to RSA-PSS.
      * @type {string}
      * @memberof CreateJWTKeyRequest
      */
-    publicKeyPem: string;
+    publicKeyPem?: string;
+    /**
+     * The secret you sign `HS256` JWTs with. Required for `HS256`; no other algorithm accepts it. It must
+     * be at least 32 bytes long and can't start or end with whitespace. Its bytes are used exactly as you
+     * send them: a base64 or hex string is not decoded. Ampersand stores it encrypted and never returns
+     * it, so save it in your secret manager.
+     * @type {string}
+     * @memberof CreateJWTKeyRequest
+     */
+    secret?: string;
 }
 
 
@@ -44,7 +58,20 @@ export interface CreateJWTKeyRequest {
  * @export
  */
 export const CreateJWTKeyRequestAlgorithmEnum = {
-    Rs256: 'RS256'
+    MlDsa65: 'ML-DSA-65',
+    MlDsa87: 'ML-DSA-87',
+    MlDsa44: 'ML-DSA-44',
+    Hs256: 'HS256',
+    Ed25519: 'Ed25519',
+    Es256: 'ES256',
+    Es384: 'ES384',
+    Es512: 'ES512',
+    Ps256: 'PS256',
+    Ps384: 'PS384',
+    Ps512: 'PS512',
+    Rs256: 'RS256',
+    Rs384: 'RS384',
+    Rs512: 'RS512'
 } as const;
 export type CreateJWTKeyRequestAlgorithmEnum = typeof CreateJWTKeyRequestAlgorithmEnum[keyof typeof CreateJWTKeyRequestAlgorithmEnum];
 
@@ -56,7 +83,6 @@ export function instanceOfCreateJWTKeyRequest(value: object): boolean {
     let isInstance = true;
     isInstance = isInstance && "label" in value;
     isInstance = isInstance && "algorithm" in value;
-    isInstance = isInstance && "publicKeyPem" in value;
 
     return isInstance;
 }
@@ -73,7 +99,8 @@ export function CreateJWTKeyRequestFromJSONTyped(json: any, ignoreDiscriminator:
         
         'label': json['label'],
         'algorithm': json['algorithm'],
-        'publicKeyPem': json['publicKeyPem'],
+        'publicKeyPem': !exists(json, 'publicKeyPem') ? undefined : json['publicKeyPem'],
+        'secret': !exists(json, 'secret') ? undefined : json['secret'],
     };
 }
 
@@ -89,6 +116,7 @@ export function CreateJWTKeyRequestToJSON(value?: CreateJWTKeyRequest | null): a
         'label': value.label,
         'algorithm': value.algorithm,
         'publicKeyPem': value.publicKeyPem,
+        'secret': value.secret,
     };
 }
 

@@ -68,7 +68,7 @@ export interface UpdateJWTKeyRequest {
  */
 export interface JWTKeyApiInterface {
     /**
-     * Creates a new JWT key for the specified project with RSA public key for token verification
+     * Registers a key that Ampersand uses to verify the JWTs you sign. Send the public key in `publicKeyPem`, or for `HS256` the shared secret in `secret`. The key\'s `algorithm` can\'t be changed later: to move to another algorithm, create a new key, sign with it, and then deactivate the old one. 
      * @summary Create a new JWT key
      * @param {string} projectIdOrName Ampersand Project ID or name.
      * @param {CreateJWTKeyRequest} createJWTKeyRequest 
@@ -79,7 +79,7 @@ export interface JWTKeyApiInterface {
     createJWTKeyRaw(requestParameters: CreateJWTKeyOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<JWTKeyResponse>>;
 
     /**
-     * Creates a new JWT key for the specified project with RSA public key for token verification
+     * Registers a key that Ampersand uses to verify the JWTs you sign. Send the public key in `publicKeyPem`, or for `HS256` the shared secret in `secret`. The key\'s `algorithm` can\'t be changed later: to move to another algorithm, create a new key, sign with it, and then deactivate the old one. 
      * Create a new JWT key
      */
     createJWTKey(requestParameters: CreateJWTKeyOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<JWTKeyResponse>;
@@ -102,7 +102,7 @@ export interface JWTKeyApiInterface {
     deleteJWTKey(requestParameters: DeleteJWTKeyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
 
     /**
-     * Retrieves a specific JWT key by its ID within the specified project
+     * Retrieves a specific JWT key by its ID within the specified project. The secret of an `HS256` key is never returned.
      * @summary Get a specific JWT key
      * @param {string} projectIdOrName Ampersand Project ID or name.
      * @param {string} keyId The JWT key ID.
@@ -113,13 +113,13 @@ export interface JWTKeyApiInterface {
     getJWTKeyRaw(requestParameters: GetJWTKeyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<JWTKey>>;
 
     /**
-     * Retrieves a specific JWT key by its ID within the specified project
+     * Retrieves a specific JWT key by its ID within the specified project. The secret of an `HS256` key is never returned.
      * Get a specific JWT key
      */
     getJWTKey(requestParameters: GetJWTKeyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<JWTKey>;
 
     /**
-     * Retrieves all JWT keys for the specified project, with optional filtering for active keys only
+     * Retrieves all JWT keys for the specified project, with optional filtering for active keys only. The secret of an `HS256` key is never returned.
      * @summary List JWT keys
      * @param {string} projectIdOrName Ampersand Project ID or name.
      * @param {boolean} [active] Filter to only return active JWT keys
@@ -130,13 +130,13 @@ export interface JWTKeyApiInterface {
     listJWTKeysRaw(requestParameters: ListJWTKeysRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<JWTKey>>>;
 
     /**
-     * Retrieves all JWT keys for the specified project, with optional filtering for active keys only
+     * Retrieves all JWT keys for the specified project, with optional filtering for active keys only. The secret of an `HS256` key is never returned.
      * List JWT keys
      */
     listJWTKeys(requestParameters: ListJWTKeysRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<JWTKey>>;
 
     /**
-     * Updates specific fields of a JWT key using field masks. Currently supports updating the \'active\' status and \'name\' field.
+     * Updates specific fields of a JWT key using field masks. Currently supports updating \'active\' and \'label\'. The key itself can\'t be changed.
      * @summary Update a JWT key
      * @param {string} projectIdOrName Ampersand Project ID or name.
      * @param {string} keyId The JWT key ID.
@@ -148,7 +148,7 @@ export interface JWTKeyApiInterface {
     updateJWTKeyRaw(requestParameters: UpdateJWTKeyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<JWTKey>>;
 
     /**
-     * Updates specific fields of a JWT key using field masks. Currently supports updating the \'active\' status and \'name\' field.
+     * Updates specific fields of a JWT key using field masks. Currently supports updating \'active\' and \'label\'. The key itself can\'t be changed.
      * Update a JWT key
      */
     updateJWTKey(requestParameters: UpdateJWTKeyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<JWTKey>;
@@ -161,7 +161,7 @@ export interface JWTKeyApiInterface {
 export class JWTKeyApi extends runtime.BaseAPI implements JWTKeyApiInterface {
 
     /**
-     * Creates a new JWT key for the specified project with RSA public key for token verification
+     * Registers a key that Ampersand uses to verify the JWTs you sign. Send the public key in `publicKeyPem`, or for `HS256` the shared secret in `secret`. The key\'s `algorithm` can\'t be changed later: to move to another algorithm, create a new key, sign with it, and then deactivate the old one. 
      * Create a new JWT key
      */
     async createJWTKeyRaw(requestParameters: CreateJWTKeyOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<JWTKeyResponse>> {
@@ -203,7 +203,7 @@ export class JWTKeyApi extends runtime.BaseAPI implements JWTKeyApiInterface {
     }
 
     /**
-     * Creates a new JWT key for the specified project with RSA public key for token verification
+     * Registers a key that Ampersand uses to verify the JWTs you sign. Send the public key in `publicKeyPem`, or for `HS256` the shared secret in `secret`. The key\'s `algorithm` can\'t be changed later: to move to another algorithm, create a new key, sign with it, and then deactivate the old one. 
      * Create a new JWT key
      */
     async createJWTKey(requestParameters: CreateJWTKeyOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<JWTKeyResponse> {
@@ -259,7 +259,7 @@ export class JWTKeyApi extends runtime.BaseAPI implements JWTKeyApiInterface {
     }
 
     /**
-     * Retrieves a specific JWT key by its ID within the specified project
+     * Retrieves a specific JWT key by its ID within the specified project. The secret of an `HS256` key is never returned.
      * Get a specific JWT key
      */
     async getJWTKeyRaw(requestParameters: GetJWTKeyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<JWTKey>> {
@@ -298,7 +298,7 @@ export class JWTKeyApi extends runtime.BaseAPI implements JWTKeyApiInterface {
     }
 
     /**
-     * Retrieves a specific JWT key by its ID within the specified project
+     * Retrieves a specific JWT key by its ID within the specified project. The secret of an `HS256` key is never returned.
      * Get a specific JWT key
      */
     async getJWTKey(requestParameters: GetJWTKeyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<JWTKey> {
@@ -307,7 +307,7 @@ export class JWTKeyApi extends runtime.BaseAPI implements JWTKeyApiInterface {
     }
 
     /**
-     * Retrieves all JWT keys for the specified project, with optional filtering for active keys only
+     * Retrieves all JWT keys for the specified project, with optional filtering for active keys only. The secret of an `HS256` key is never returned.
      * List JWT keys
      */
     async listJWTKeysRaw(requestParameters: ListJWTKeysRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<JWTKey>>> {
@@ -346,7 +346,7 @@ export class JWTKeyApi extends runtime.BaseAPI implements JWTKeyApiInterface {
     }
 
     /**
-     * Retrieves all JWT keys for the specified project, with optional filtering for active keys only
+     * Retrieves all JWT keys for the specified project, with optional filtering for active keys only. The secret of an `HS256` key is never returned.
      * List JWT keys
      */
     async listJWTKeys(requestParameters: ListJWTKeysRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<JWTKey>> {
@@ -355,7 +355,7 @@ export class JWTKeyApi extends runtime.BaseAPI implements JWTKeyApiInterface {
     }
 
     /**
-     * Updates specific fields of a JWT key using field masks. Currently supports updating the \'active\' status and \'name\' field.
+     * Updates specific fields of a JWT key using field masks. Currently supports updating \'active\' and \'label\'. The key itself can\'t be changed.
      * Update a JWT key
      */
     async updateJWTKeyRaw(requestParameters: UpdateJWTKeyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<JWTKey>> {
@@ -401,7 +401,7 @@ export class JWTKeyApi extends runtime.BaseAPI implements JWTKeyApiInterface {
     }
 
     /**
-     * Updates specific fields of a JWT key using field masks. Currently supports updating the \'active\' status and \'name\' field.
+     * Updates specific fields of a JWT key using field masks. Currently supports updating \'active\' and \'label\'. The key itself can\'t be changed.
      * Update a JWT key
      */
     async updateJWTKey(requestParameters: UpdateJWTKeyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<JWTKey> {
